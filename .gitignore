@@ -1,0 +1,13 @@
+# Windows (filer kopiert fra Windows til WSL)
+*:Zone.Identifier
+Thumbs.db
+desktop.ini
+
+# Mac
+.DS_Store
+
+# Editor
+.vscode/
+
+# Arkiver
+*.zip

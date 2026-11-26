@@ -1,0 +1,22 @@
+BRUKERHJELP – STARTPAKKE
+
+Filer:
+  index.html     Selve appen (utseende og funksjon)
+  lenker.js      Lenkene og appnavnet – DENNE endrer du oftest
+  manifest.json  Navn, farge og ikon når appen legges på hjemskjermen
+  sw.js          Gjør appen installerbar og rask (rør den sjelden)
+  icon-192.png / icon-512.png   App-ikonet (bytt med deres logo)
+
+Slik tester du på PC:
+  Åpne index.html i nettleseren (dobbeltklikk). Lenker og søk virker.
+  Installering virker først når filene ligger på en nettadresse (https).
+
+Slik endrer du lenker:
+  Åpne lenker.js i VS Code eller Notisblokk, kopier en linje, endre teksten, lagre.
+
+Slik publiserer du (gratis):
+  Netlify Drop: gå til app.netlify.com/drop og dra hele mappen inn.
+  Eller GitHub Pages: last opp filene til et repo og slå på Pages.
+
+Når du har endret noe:
+  Last opp filene på nytt. Øk gjerne tallet i VERSJON i sw.js (v1 -> v2).

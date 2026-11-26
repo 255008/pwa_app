@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#2f0b63">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Brukerhjelp">
+<title>Brukerhjelp</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: rolig, hjelpsom, praktisk – et internt verktøy folk åpner når noe stopper
+   IDEA: et oppslagskort / en resepsjonsdisk i lomma
+   PICTURE: selve lenkelisten med søk øverst, gruppert og trykkbar
+   COLOUR and TYPE: USN-profil – indigo #2f0b63, lilla #7800f0, acid green #cfff1f; Inter (nær USN sin Maison)
+   LAYOUT: én app-kolonne, søk festet øverst, kategorifaner, kort med ikon */
+:root{color-scheme:light dark;
+--bg:light-dark(#f7f6fb,#120a1f);--card:light-dark(#ffffff,#1c1230);--ink:light-dark(#252525,#ece9f5);
+--mute:light-dark(#5e5a6b,#a8a3b8);--line:light-dark(#e6e4ee,#2e2445);--accent:light-dark(#7800f0,#b48cff);
+--accentbg:light-dark(#dad9ff,#2a1a4a);--head:#2f0b63}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+.app{max-width:560px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column}
+header{background:var(--head);color:#fff;padding:22px 18px 18px;position:sticky;top:0;z-index:5;border-bottom:4px solid #cfff1f}
+.top{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.logo{width:40px;height:40px;border-radius:11px;background:#fff;display:grid;place-items:center;flex:none}
+h1{font-size:22px;line-height:1.1;margin:0;font-weight:700}
+.sub{font-size:13px;opacity:.8;margin:2px 0 0}
+.search{position:relative}
+.search svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);opacity:.6}
+.search input{width:100%;height:48px;border:0;border-radius:12px;padding:0 44px 0 44px;font:16px Inter,sans-serif;background:#fff;color:#252525}
+.search input:focus{outline:3px solid #cfff1f}
+.clear{position:absolute;right:4px;top:4px;width:40px;height:40px;border:0;background:none;font-size:22px;color:#5b6468;cursor:pointer;display:none}
+nav{display:flex;gap:8px;overflow-x:auto;padding:14px 18px 6px;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+.chip{flex:none;height:38px;padding:0 14px;border-radius:19px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:500 14px Inter,sans-serif;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#fff}
+.chip:focus-visible,.item:focus-visible,.star:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+main{padding:6px 18px 24px;flex:1}
+h2{font-size:13px;font-weight:600;color:var(--mute);margin:18px 2px 8px}
+.list{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.row{display:flex;align-items:center;border-top:1px solid var(--line)}
+.row:first-child{border-top:0}
+.item{flex:1;display:flex;align-items:center;gap:14px;padding:14px;color:inherit;text-decoration:none;min-height:64px}
+.ico{width:40px;height:40px;border-radius:10px;background:var(--accentbg);color:var(--accent);display:grid;place-items:center;flex:none}
+.t{font-weight:600;font-size:16px;line-height:1.25}
+.d{font-size:13.5px;color:var(--mute);line-height:1.35;margin-top:2px}
+.star{width:48px;height:64px;border:0;background:none;color:var(--mute);cursor:pointer;flex:none;display:grid;place-items:center}
+.star[aria-pressed=true]{color:#e0a21b}
+.empty{text-align:center;color:var(--mute);padding:40px 10px}
+.help{margin:22px 0 0;background:var(--accentbg);border-radius:14px;padding:16px;font-size:14.5px}
+.help b{display:block;margin-bottom:4px;font-size:15px}
+.help a{color:var(--accent);font-weight:600}
+.note{font-size:13px;color:var(--mute);text-align:center;margin:18px 0 0}
+dialog{border:0;border-radius:18px;padding:22px;max-width:380px;width:calc(100% - 32px);background:var(--card);color:var(--ink)}
+dialog::backdrop{background:rgba(0,0,0,.45)}
+dialog h3{margin:0 0 10px;font-size:19px}
+dialog ol{padding-left:20px;margin:8px 0 14px}
+dialog li{margin:6px 0}
+.btn{height:44px;padding:0 18px;border-radius:11px;border:0;background:#7800f0;color:#fff;font:600 15px Inter,sans-serif;cursor:pointer}
+.install{margin-left:auto;height:36px;padding:0 12px;border-radius:10px;border:1px solid rgba(255,255,255,.45);background:transparent;color:#fff;font:500 13px Inter,sans-serif;cursor:pointer}
+@media(prefers-reduced-motion:no-preference){.row{animation:in .25s ease both}@keyframes in{from{opacity:0;transform:translateY(4px)}}}
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="top">
+      <div class="logo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2f0b63" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5V14"/><circle cx="12" cy="17.2" r=".6" fill="#2f0b63"/></svg></div>
+      <div><h1>Brukerhjelp</h1><p class="sub">Alt du trenger, samlet på ett sted</p></div>
+      <button class="install" id="installBtn">Legg til</button>
+    </div>
+    <div class="search">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#14161a" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+      <input id="q" type="search" placeholder="Søk, f.eks. «passord» eller «ferie»" autocomplete="off" aria-label="Søk i lenker">
+      <button class="clear" id="clear" aria-label="Tøm søk">×</button>
+    </div>
+  </header>
+  <nav id="cats" aria-label="Kategorier"></nav>
+  <main id="main"></main>
+</div>
+
+<dialog id="dlg">
+  <h3>Legg appen på hjemskjermen</h3>
+  <p><b>iPhone (Safari):</b></p>
+  <ol><li>Trykk på Del-knappen (firkant med pil opp)</li><li>Velg «Legg til på Hjem-skjerm»</li><li>Trykk «Legg til»</li></ol>
+  <p><b>Android (Chrome):</b></p>
+  <ol><li>Trykk på menyen ⋮ øverst til høyre</li><li>Velg «Legg til på startskjermen» eller «Installer app»</li></ol>
+  <button class="btn" id="dlgClose">Skjønner</button>
+</dialog>
+
+<script src="lenker.js"></script>
+<script>
+{
+const ICONS={
+  it:'<path d="M3 5h18v11H3z"/><path d="M8 20h8M12 16v4"/>',
+  key:'<circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M17 6l3 3M15 8l2 2"/>',
+  wifi:'<path d="M2 9a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19.5" r=".8"/>',
+  ticket:'<path d="M3 8a2 2 0 0 0 0 4v4h18v-4a2 2 0 0 1 0-4V4H3z"/><path d="M14 4v12"/>',
+  print:'<path d="M6 9V3h12v6M6 18H4v-7h16v7h-2M7 14h10v7H7z"/>',
+  cal:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+  money:'<rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="3"/>',
+  user:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+  doc:'<path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6M9 13h8M9 17h6"/>',
+  shield:'<path d="M12 2 4 5v6c0 5 3.5 9 8 11 4.5-2 8-6 8-11V5z"/><path d="m9 12 2 2 4-4"/>',
+  alert:'<path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17v.5"/>',
+  phone:'<path d="M5 3h4l2 5-3 2a11 11 0 0 0 6 6l2-3 5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2z"/>',
+  book:'<path d="M4 4h7a3 3 0 0 1 3 3v14a2 2 0 0 0-2-2H4zM20 4h-6M20 4v15h-6"/>'
+};
+const CATS=KATEGORIER, LINKS=LENKER;
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let favs=[];try{favs=JSON.parse(localStorage.getItem('hjelp-favs')||'[]')}catch(e){}
+let cat='Alle';
+const saveFavs=()=>{try{localStorage.setItem('hjelp-favs',JSON.stringify(favs))}catch(e){}};
+const svg=n=>`<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICONS[n]||ICONS.doc}</svg>`;
+const star=on=>`<svg width="22" height="22" viewBox="0 0 24 24" fill="${on?'currentColor':'none'}" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg>`;
+const row=l=>{const on=favs.includes(l.u);return `<div class="row"><a class="item" href="${esc(l.u)}" target="_blank" rel="noopener"><span class="ico">${svg(l.i)}</span><span><div class="t">${esc(l.t)}</div><div class="d">${esc(l.d)}</div></span></a><button class="star" data-u="${esc(l.u)}" aria-pressed="${on}" aria-label="${on?'Fjern fra':'Legg til i'} favoritter">${star(on)}</button></div>`};
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+function renderCats(){
+  const brukte=CATS.filter(c=>LINKS.some(l=>l.c===c));
+  const all=['Alle','Favoritter',...brukte];
+  if(!all.includes(cat))cat='Alle';
+  $('#cats').innerHTML=all.map(c=>`<button class="chip" aria-pressed="${c===cat}" data-c="${esc(c)}">${c==='Favoritter'?'★ ':''}${esc(c)}</button>`).join('');
+}
+function render(){
+  const q=norm($('#q').value.trim());
+  $('#clear').style.display=q?'block':'none';
+  let items=LINKS.filter(l=>!q||norm(l.t+' '+l.d+' '+l.k+' '+l.c).includes(q));
+  if(cat==='Favoritter')items=items.filter(l=>favs.includes(l.u));
+  else if(cat!=='Alle')items=items.filter(l=>l.c===cat);
+  let html='';
+  if(!items.length){
+    html=cat==='Favoritter'&&!q?'<div class="empty">Ingen favoritter ennå.<br>Trykk på ☆ ved en lenke for å feste den her.</div>':!q?'<div class="empty">Ingen lenker her ennå.</div>':`<div class="empty">Fant ingenting for «${esc($('#q').value)}».<br>Prøv et annet ord, eller kontakt IT-brukerstøtte.</div>`;
+  }else{
+    const showFavTop=cat==='Alle'&&!q&&favs.length;
+    if(showFavTop){const f=LINKS.filter(l=>favs.includes(l.u));html+=`<h2>Dine favoritter</h2><div class="list">${f.map(row).join('')}</div>`}
+    const groups=CATS.filter(c=>items.some(l=>l.c===c));
+    html+=groups.map(c=>`<h2>${esc(c)}</h2><div class="list">${items.filter(l=>l.c===c).map(row).join('')}</div>`).join('');
+  }
+  html+=`<div class="help"><b>Finner du ikke det du leter etter?</b>Ring brukerstøtte på ${esc(APP.telefon)} eller <a href="${esc(APP.sakLenke)}" target="_blank" rel="noopener">meld inn en sak</a>.</div>`;
+  $('#main').innerHTML=html;
+}
+$('#cats').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;cat=b.dataset.c;renderCats();render()});
+$('#main').addEventListener('click',e=>{const b=e.target.closest('.star');if(!b)return;const u=b.dataset.u;favs=favs.includes(u)?favs.filter(x=>x!==u):[...favs,u];saveFavs();render()});
+$('#q').addEventListener('input',render);
+$('#clear').addEventListener('click',()=>{$('#q').value='';render();$('#q').focus()});
+const dlg=$('#dlg');
+$('#installBtn').addEventListener('click',()=>{if(deferred){deferred.prompt();deferred=null;return}try{dlg.showModal()}catch(e){dlg.setAttribute('open','')}});
+$('#dlgClose').addEventListener('click',()=>{try{dlg.close()}catch(e){dlg.removeAttribute('open')}});
+document.querySelector('h1').textContent=APP.navn;document.querySelector('.sub').textContent=APP.undertittel;document.title=APP.navn;
+renderCats();render();
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{})}
+let deferred=null;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e});
+}
+</script>
+</body>
+</html>
